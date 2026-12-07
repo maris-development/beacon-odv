@@ -273,7 +273,7 @@ mod tests {
 
     use beacon_plugin_sdk::datafusion::arrow::array::RecordBatch;
     use beacon_plugin_sdk::datafusion::arrow::compute::{
-        concat_batches, lexsort_to_indices, take_record_batch, SortColumn, SortOptions,
+        SortColumn, SortOptions, concat_batches, lexsort_to_indices, take_record_batch,
     };
     use beacon_plugin_sdk::datafusion::arrow::datatypes::{Schema, SchemaRef};
     use beacon_plugin_sdk::datafusion::physical_plan::stream::RecordBatchStreamAdapter;
@@ -747,9 +747,11 @@ mod tests {
             };
             let writer = OdvFormat.create(&with_options(&options)).unwrap();
             let store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-            assert!(write_to(&writer, &store, schema, all, Some(path.clone()))
-                .await
-                .is_err());
+            assert!(
+                write_to(&writer, &store, schema, all, Some(path.clone()))
+                    .await
+                    .is_err()
+            );
         });
         assert!(!path.exists());
     }

@@ -10,7 +10,7 @@ use arrow::{
     array::{Array, ArrayRef, AsArray, RecordBatch, Scalar, StringArray, StringBuilder},
     datatypes::{DataType, Field, Schema, SchemaRef},
 };
-use async_zip::{base::write::ZipFileWriter, ZipEntryBuilder};
+use async_zip::{ZipEntryBuilder, base::write::ZipFileWriter};
 use futures::{AsyncSeekExt, AsyncWrite, AsyncWriteExt};
 use serde::{Deserialize, Serialize};
 
@@ -1290,7 +1290,7 @@ impl<T: OdvType, W: Write> OdvFile<T, W> {
     /// * `value_type` - ODV value type
     /// * `comment` - Optional comment about the variable
     fn data_header(label: &str, qf_schema: &str, value_type: &str, comment: &str) -> String {
-        const GENERIC_DATA_HEADER : &str = "//<DataVariable> label=\"$LABEL\" value_type=\"$VALUE_TYPE\" qf_schema=\"$QF_SCHEMA\" comment=\"$COMMENT\" </DataVariable>";
+        const GENERIC_DATA_HEADER: &str = "//<DataVariable> label=\"$LABEL\" value_type=\"$VALUE_TYPE\" qf_schema=\"$QF_SCHEMA\" comment=\"$COMMENT\" </DataVariable>";
 
         GENERIC_DATA_HEADER
             .replace("$LABEL", label)
@@ -1313,7 +1313,7 @@ impl<T: OdvType, W: Write> OdvFile<T, W> {
         comment: &str,
         primary_variable: &str,
     ) -> String {
-        const GENERIC_DATA_HEADER : &str = "//<DataVariable> label=\"$LABEL\" value_type=\"$VALUE_TYPE\" qf_schema=\"$QF_SCHEMA\" comment=\"$COMMENT\" is_primary_variable=\"$PRIMARY_VARIABLE\" </DataVariable>";
+        const GENERIC_DATA_HEADER: &str = "//<DataVariable> label=\"$LABEL\" value_type=\"$VALUE_TYPE\" qf_schema=\"$QF_SCHEMA\" comment=\"$COMMENT\" is_primary_variable=\"$PRIMARY_VARIABLE\" </DataVariable>";
 
         GENERIC_DATA_HEADER
             .replace("$LABEL", label)

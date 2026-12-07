@@ -25,3 +25,6 @@ rustc-ice-*.txt
 
 # Plugin archives from package-plugin.py
 dist/
+
+# The Linux build for a local Beacon test
+target-linux/

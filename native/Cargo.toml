@@ -1,8 +1,7 @@
 [package]
 name = "odv-native"
 version = "0.1.0"
-# The ODV code comes from Beacon, which uses the 2021 edition.
-edition = "2021"
+edition = "2024"
 publish = false
 
 [lib]
@@ -10,8 +9,8 @@ name = "odv_native"
 crate-type = ["cdylib"]
 
 [dependencies]
-# The commit fixes the DataFusion version.
-beacon-plugin-sdk = { git = "https://github.com/maris-development/beacon", rev = "a612fcec6c8493902c7b8148e51c4316d34ac6db" }
+# The Beacon tag fixes the SDK ABI and the DataFusion version.
+beacon-plugin-sdk = { git = "https://github.com/maris-development/beacon", tag = "v2.1.0-rc4" }
 # The file format traits are async traits.
 async-trait = "0.1"
 futures = "0.3"

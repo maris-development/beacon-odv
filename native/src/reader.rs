@@ -15,7 +15,7 @@ use object_store::ObjectStoreExt;
 use regex::Regex;
 use tokio_util::codec::FramedRead;
 
-use crate::{error::OdvError, OdvResult};
+use crate::{OdvResult, error::OdvError};
 
 pub struct OdvReaderOptions {
     pub io_read_size: usize,
